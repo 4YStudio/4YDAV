@@ -1,59 +1,85 @@
-# 4YDAV: 高级 WebDAV 云盘管理系统
+<align align="center">
+  <img src="4ydav_hero.png" width="100%" alt="4YDAV Hero Mockup">
+</align>
 
-4YDAV 是一个基于 Node.js 开发的轻量级、高性能 WebDAV 服务器，配备了现代化的全屏 Web 管理界面。它不仅是一个存储服务器，更是一个功能完备的私人云盘系统。
+# 4YDAV: Premium WebDAV Cloud Storage 🚀
 
-## ✨ 核心特性
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-20+-green.svg" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express-4.19-blue.svg" alt="Express">
+  <img src="https://img.shields.io/badge/UI-Glassmorphism-purple.svg" alt="UI Theme">
+  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
+</p>
 
--   **现代化 Web UI**：基于毛玻璃效果（Glassmorphism）设计，支持全屏沉浸式操作。
--   **灵动交互**：内置文件入场动画、Staggered 列表加载、平滑的悬停反馈。
--   **全能预防**：支持图片预览、安全文本预览（支持所有文本格式，带 512KB 体积熔断保护）。
--   **完整管理**：支持上传、新建文件夹、重命名、移动、复制、删除、收藏、多维排序。
--   **实时监控**：仪表盘实时显示存储空间占用情况（已用/共计）。
--   **安全可控**：集成全局 Basic Auth 验证，进门即保护；支持多用户路径隔离（可配置）。
--   **一键迁移**：内置完善的备份 (`backup.sh`) 与恢复 (`restore.sh`) 脚本。
-
-## 🚀 快速开始
-
-### 运行环境
--   Node.js 18.x 或更高版本
--   npm 9.x 或更高版本
-
-### 安装与启动
-```bash
-# 1. 安装依赖
-npm install
-
-# 2. 编译并启动服务
-npm start
-```
-服务默认运行在 `http://localhost:1900`。
-
-### 开发模式
-```bash
-npm run dev
-```
-
-## ⚙️ 配置说明 (`.env`)
-
-在项根目录下创建或修改 `.env` 文件：
-```env
-PORT=1900
-WEBDAV_USER=admin
-WEBDAV_PASSWORD=你的密码
-STORAGE_PATH=./storage
-```
-
-## 📦 备份与恢复
-
-我们提供了生产级的脚本来保证你的数据安全：
-
--   **备份数据**：运行 `sh backup.sh`，会生成一个带时间戳的 `.tar.gz` 压缩包。
--   **恢复数据**：将压缩包上传到新服务器，运行 `sh restore.sh 备份文件名.tar.gz` 即可一键恢复所有代码、配置和文件。
-
-## 🛡️ 部署建议
-
-建议使用 **Nginx** 或 **Caddy** 进行反向代理，并配置 SSL 证书（HTTPS）以确保在公网环境下的传输安全。
+**4YDAV** 是一款为极客打造的高颜值、私有化 WebDAV 云盘。它将传统的 WebDAV 协议与现代化的 Web UI 融合，兼具文件同步的稳健性与 Web 端操作的丝滑体验。
 
 ---
 
-*由 Antigravity 设计与构建。*
+## ✨ 核心亮点
+
+-   **💎 极致美学 UI**：采用最新的 **Glassmorphism（毛玻璃）** 设计语言，全屏沉浸式布局，支持动态入场动画。
+-   **⚡ 全能文件操作**：支持拖拽上传、新建文件夹、重命名、移动、复制、一键星标收藏。
+-   **🔍 毫秒级搜索**：内置实时搜索与多维排序（名称、日期、大小），文件夹切换顺滑自然。
+-   **🖼️ 智能在线预览**：
+    *   **图片预览**：支持几乎所有常见图片格式。
+    *   **安全文本预览**：支持代码、配置、文档实时预览，内置 **512KB 体积熔断** 保护。
+-   **📊 仪表盘监控**：左下角实时显示后端存储状态及磁盘配额占用情况。
+-   **🔒 工业级安全**：集成 **Global Basic Auth** 全站令牌验证，开启“进门即保护”模式。
+-   **🧬 部署简单**：纯 Node.js 环境运行，内置一键迁移脚本。
+
+---
+
+## 🚀 快速开始
+
+### 环境依赖
+-   **Node.js**: v18.0.0+
+-   **包管理**: npm, yarn 或 pnpm
+
+### 1️⃣ 克隆与安装
+```bash
+git clone https://github.com/yourusername/4YDAV.git
+cd 4YDAV
+npm install
+```
+
+### 2️⃣ 环境配置
+复制并修改根目录下的 `.env` 文件：
+```env
+PORT=1900
+WEBDAV_USER=admin
+WEBDAV_PASSWORD=你的安全密码
+STORAGE_PATH=./storage
+```
+
+### 3️⃣ 启动服务
+```bash
+npm start
+```
+访问 `http://localhost:1900` 即可开启你的私有云之旅。
+
+---
+
+## 📦 备份与生产迁移
+
+我们为生产环境设计了缜密的迁移方案：
+
+-   **备份**：执行 `sh backup.sh` 即可生成全量加密压缩包（含代码+配置+存储数据）。
+-   **恢复**：将备份包上传至新服务器，执行 `sh restore.sh backup_file.tar.gz` 即可秒级复活。
+
+## 🛠️ 技术架构
+
+-   **Runtime**: Node.js (ESM Mode)
+-   **Backend Framework**: Express.js
+-   **WebDAV Engine**: webdav-server v2
+-   **Frontend**: Vanilla JS + CSS3 + FontAwesome
+-   **Process Manager**: PM2 (可选)
+
+---
+
+## 📜 开源协议
+
+本项目采用 [MIT License](LICENSE) 开源协议。欢迎提交 PR 和 Issue！
+
+<p align="center">
+  <b>Antigravity</b> 设计出品
+</p>
