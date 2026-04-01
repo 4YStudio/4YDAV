@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4YDAV - 私人云端存储</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-cloud"></i>
+                <h1>私人云盘</h1>
+            </div>
+            <div id="conn-status" class="status-badge">
+                <span class="dot"></span> 已连接
+            </div>
+        </header>
+
+        <main>
+            <div class="sidebar">
+                <nav>
+                    <button class="nav-btn active" id="btn-files">
+                        <i class="fas fa-folder"></i> 我的文件
+                    </button>
+                    <button class="nav-btn" id="btn-recent">
+                        <i class="fas fa-clock"></i> 最近使用
+                    </button>
+                    <button class="nav-btn" id="btn-starred">
+                        <i class="fas fa-star"></i> 收藏夹
+                    </button>
+                </nav>
+                <div class="storage-info">
+                    <div class="usage-label" id="storage-label">获取存储状态中...</div>
+                    <div class="progress-bar">
+                        <div class="progress" id="storage-progress" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="toolbar">
+                    <div class="breadcrumb" id="breadcrumb">
+                        <span>主页</span>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="筛选文件...">
+                    </div>
+                    <div class="actions">
+                        <div id="paste-bar" class="paste-bar hidden">
+                            <span id="paste-msg">正在移动文件...</span>
+                            <button class="btn-paste" id="btn-paste-here"><i class="fas fa-clipboard-check"></i> 粘贴到此</button>
+                            <button class="btn-cancel" id="btn-cancel-paste">取消</button>
+                        </div>
+                        <button class="action-btn upload" id="btn-upload">
+                            <i class="fas fa-upload"></i> 上传文件
+                        </button>
+                        <button class="action-btn primary" id="btn-new-folder">
+                            <i class="fas fa-plus"></i> 新建文件夹
+                        </button>
+                    </div>
+                </div>
+
+                <div class="file-grid-header">
+                    <div class="col-name" id="sort-name">名称 <i class="fas fa-sort"></i></div>
+                    <div class="col-date" id="sort-date">修改日期 <i class="fas fa-sort"></i></div>
+                    <div class="col-size" id="sort-size">大小 <i class="fas fa-sort"></i></div>
+                    <div class="col-actions"></div>
+                </div>
+
+                <div id="file-list" class="file-list">
+                    <!-- Files will be dynamically populated here -->
+                    <div class="loading-spinner">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                        <span>正在获取文件列表...</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hidden input for file selection -->
+    <input type="file" id="file-input" style="display: none;" multiple>
+
+    <!-- Image Preview Modal -->
+    <div id="preview-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="preview-img" src="" alt="预览" class="hidden">
+            <div id="preview-text-container" class="hidden">
+                <pre id="preview-text"></pre>
+            </div>
+            <div id="preview-caption"></div>
+        </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="context-menu" class="context-menu hidden">
+        <ul>
+            <li id="ctx-open"><i class="fas fa-external-link-alt"></i> 打开/浏览</li>
+            <li id="ctx-download"><i class="fas fa-download"></i> 下载</li>
+            <li class="separator"></li>
+            <li id="ctx-rename"><i class="fas fa-edit"></i> 重命名</li>
+            <li id="ctx-copy"><i class="fas fa-copy"></i> 复制</li>
+            <li id="ctx-move"><i class="fas fa-cut"></i> 剪切/移动</li>
+            <li class="separator"></li>
+            <li id="ctx-star"><i class="fas fa-star"></i> 收藏/取消收藏</li>
+            <li id="ctx-delete" class="danger"><i class="fas fa-trash"></i> 删除</li>
+        </ul>
+    </div>
+
+    <!-- UI Overlay for modals/notifs -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
